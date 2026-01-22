@@ -1,27 +1,80 @@
 version: '3.8'
 
 services:
-  # Service 1: The Database
   redis:
     image: redis:alpine
-    ports:
-      - "6379:6379"
-    networks:
-      - limiter-net
+    ports: ["6379:6379"]
+    networks: [limiter-net]
 
-  # Service 2: Your Python App
+  #Nginx will handle the ports
   rate-limiter:
     build: .
+    environment:
+      - REDIS_HOST=redis
+    depends_on: [redis]
+    networks: [limiter-net]
+    # scales it to 3 instances inside the internal network
+    deploy:
+      replicas: 3 
+
+  # Nginx Load Balancer
+  nginx:
+    image: nginx:latest
     ports:
       - "50051:50051"
-    environment:
-      - REDIS_HOST=redis  # Tells Python to look for the container named 'redis'
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - redis             # Wait for Redis to start first
+      - rate-limiter
     networks:
       - limiter-net
 
-# Define a shared network so they can talk to each other
 networks:
   limiter-net:
-    driver: bridge
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# version: '3.8'
+
+# services:
+#   # Service 1: The Database
+#   redis:
+#     image: redis:alpine
+#     ports:
+#       - "6379:6379"
+#     networks:
+#       - limiter-net
+
+#   # Service 2: Your Python App
+#   rate-limiter:
+#     build: .
+#     ports:
+#       - "50051:50051"
+#     environment:
+#       - REDIS_HOST=redis  # Tells Python to look for the container named 'redis'
+#     depends_on:
+#       - redis             # Wait for Redis to start first
+#     networks:
+#       - limiter-net
+
+# # Define a shared network so they can talk to each other
+# networks:
+#   limiter-net:
+#     driver: bridge
