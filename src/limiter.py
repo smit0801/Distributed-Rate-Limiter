@@ -1,10 +1,15 @@
 import redis
 import time
+import os
 
 class SlidingWindowLimiter:
-    def __init__(self, host='localhost', port=6379):
-        # Connect to your Docker Redis
-        self.redis = redis.Redis(host=host, port=port, decode_responses=True)
+    def __init__(self):
+        #Read from env var, deafault to 'localhost' if not found
+        redis_host = os.getenv('REDIS_HOST', 'localhost')
+
+        # Connect ing
+        self.redis = redis.Redis(host=redis_host, port=6379, decode_responses=True)
+        print(f"Connected to Redis at: {redis_host}")
 
     def allow_request(self, user_id, limit, window_seconds):
         lua_script = """
