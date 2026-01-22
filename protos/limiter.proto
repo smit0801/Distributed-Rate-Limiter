@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+service RateLimiter {
+  // The function other services will call
+  rpc Allow (RateRequest) returns (RateResponse);
+}
+
+// Input data
+message RateRequest {
+  string user_id = 1;      // Who is asking?
+  int32 limit = 2;         // Max requests allowed (e.g., 5)
+  int32 window_seconds = 3;// Time window (e.g., 60 seconds)
+}
+
+// Output data
+message RateResponse {
+  bool allowed = 1;        // True (Yes) or False (No)
+}
