@@ -12,7 +12,7 @@ def run():
     stub = limiter_pb2_grpc.RateLimiterStub(channel)
 
     user_id = "test_user_1"
-    limit = 5
+    limit = 5000
     window = 60
 
     print(f"Sending requests for {user_id} (Limit: {limit} per {window}s)...")
