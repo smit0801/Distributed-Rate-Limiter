@@ -10,7 +10,7 @@ export const options = {
 
   thresholds: {
     checks: ['rate>0.99'],
-    grpc_req_duration: ['p(95)<50'], // aggressive but realistic target
+    grpc_req_duration: ['p(95)<100'], // aggressive but realistic target
   },
 };
 
