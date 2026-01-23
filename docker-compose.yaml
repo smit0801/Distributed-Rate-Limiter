@@ -1,3 +1,24 @@
+# version: '3.8'
+
+# services:
+#   redis:
+#     image: redis:alpine
+#     network_mode: host  # <--- The Magic. No bridge. Direct metal access.
+#     # Redis will just appear on localhost:6379
+
+#   rate-limiter:
+#     build: .
+#     network_mode: host  # <--- App binds directly to localhost:50051
+#     environment:
+#       - REDIS_HOST=localhost # Since they share the host network, they are 'local' to each other
+#     depends_on:
+#       - redis
+
+
+
+
+
+
 version: '3.8'
 
 services:
