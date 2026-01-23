@@ -84,6 +84,8 @@ The following results are from load_test2.js
 | Success rate    | **100%**                |
 
 All latency thresholds passed (`p95 < 100ms`).
+<img width="1581" height="1544" alt="image" src="https://github.com/user-attachments/assets/d7f9ac99-cc9c-41bc-a6f8-ab43650cfcb9" />
+
 
 ---
 
